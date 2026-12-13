@@ -111,8 +111,13 @@ function M.setup()
 
             -- double C-r to prevent injection:
             -- https://vim.fandom.com/wiki/Pasting_registers#In_insert_and_command-line_modes
+            -- the CTRL-R CTRL-R/CTRL-O/CTRL-P variants already insert literally
+            -- and need their own maps, otherwise the extra C-r breaks them
             keymaps.register("i", {
                 ["<C-r>"] = [[v:lua.tmux.sync_registers("<C-r><C-r>")]],
+                ["<C-r><C-r>"] = [[v:lua.tmux.sync_registers("<C-r><C-r>")]],
+                ["<C-r><C-o>"] = [[v:lua.tmux.sync_registers("<C-r><C-o>")]],
+                ["<C-r><C-p>"] = [[v:lua.tmux.sync_registers("<C-r><C-p>")]],
             }, {
                 expr = true,
                 noremap = true,
@@ -120,6 +125,8 @@ function M.setup()
 
             keymaps.register("c", {
                 ["<C-r>"] = [[v:lua.tmux.sync_registers("<C-r><C-r>")]],
+                ["<C-r><C-r>"] = [[v:lua.tmux.sync_registers("<C-r><C-r>")]],
+                ["<C-r><C-o>"] = [[v:lua.tmux.sync_registers("<C-r><C-o>")]],
             }, {
                 expr = true,
                 noremap = true,
